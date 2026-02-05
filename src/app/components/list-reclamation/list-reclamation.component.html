@@ -1,0 +1,60 @@
+  <div class="container mt-4">
+    <h2 class="text-center mb-4">Liste des Réclamations</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <table class="table table-bordered table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Avis</th>
+              <th>Date</th>
+              <th>Objet</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of reclams">
+              <!-- Avis -->
+              <td *ngIf="editingReclam === r.id">
+                <input [(ngModel)]="editedData.avis" class="form-control">
+              </td>
+              <td *ngIf="editingReclam !== r.id">{{ r.avis }}</td>
+  
+              <!-- Date -->
+              <td *ngIf="editingReclam === r.id">
+                <input [(ngModel)]="editedData.date" type="date" class="form-control">
+              </td>
+              <td *ngIf="editingReclam !== r.id">{{ r.date }}</td>
+  
+              <!-- Objet -->
+              <td *ngIf="editingReclam === r.id">
+                <input [(ngModel)]="editedData.objet" class="form-control">
+              </td>
+              <td *ngIf="editingReclam !== r.id">{{ r.objet }}</td>
+  
+              <!-- Actions -->
+              <td>
+                <!-- Si pas en mode édition -->
+                <button *ngIf="editingReclam !== r.id" class="btn btn-warning btn-sm me-2" (click)="startEdit(r)">
+                  ✏️ Modifier
+                </button>
+  
+                <!-- Si en mode édition -->
+                <button *ngIf="editingReclam === r.id" class="btn btn-success btn-sm me-2" (click)="saveEdit()">
+                  ✅ Valider
+                </button>
+                <button *ngIf="editingReclam === r.id" class="btn btn-secondary btn-sm me-2" (click)="cancelEdit()">
+                  ❌ Annuler
+                </button>
+  
+                <!-- Supprimer -->
+                <button class="btn btn-outline-danger btn-sm" (click)="delete(r.id)">
+                  🗑️ Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  

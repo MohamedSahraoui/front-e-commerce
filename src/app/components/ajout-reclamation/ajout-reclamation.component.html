@@ -1,0 +1,21 @@
+
+
+<form [formGroup]="ReclamationForm" (ngSubmit)="submitReclamation()">
+    <div class="form-group">
+      <label>Avis</label>
+      <input type="text" formControlName="avis" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Date </label>
+        <input type="date" formControlName="date" class="form-control" />
+      </div>
+
+    <div class="form-group">
+        <label>Objet</label>
+        <input type="text" formControlName="objet" class="form-control" />
+      </div>
+
+    <button class="btn-submit" type="submit">
+      Envoyer
+    </button>
+  </form>

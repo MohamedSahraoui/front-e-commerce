@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Liste des Produits</h2>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Nom</th>
+            <th>Prix (€)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of produits">
+            <td>{{ p.nom }}</td>
+            <td>{{ p.prix }}</td>
+            <td>
+              <button class="btn btn-outline-danger btn-sm" (click)="delete(p.id)">
+                🗑️ Supprimer
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+ 

@@ -1,0 +1,99 @@
+<div class="login-wrapper">
+  <!-- Header -->
+  <header class="header-area">
+    <a href="#">Log</a>
+  </header>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="col-lg-6 col-md-8 col-sm-12 form-container">
+    <h2 class="text-center header-title mb-4">Inscrire</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+   
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="adresse" class="form-label">Adresse</label>
+        <input type="adresse" class="form-control" id="adress" formControlName="adresse" required>
+      </div>
+
+
+   
+
+      <!-- Mot de passe -->
+      <div class="mb-3">
+        <label for="mdp" class="form-label">Mot de passe</label>
+        <input type="password" class="form-control" id="mdp" formControlName="mdp" required>
+      </div>
+
+
+
+
+      <!-- Bouton de soumission -->
+      <button type="submit" class="btn btn-primary w-100">Se Connecter</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- CSS Styles -->
+<style>
+  .login-wrapper {
+    font-family: Arial, sans-serif;
+  }
+
+  /* Header Styling */
+  .header-area {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #343a40;
+    color: white;
+  }
+
+  .header-area a {
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+  }
+
+  /* Form Container */
+  .login-container {
+    margin-top: 50px; /* Space from the top */
+  }
+
+  /* Card Styling */
+  .card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .card .form-label {
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+
+  .btn-link {
+    font-size: 14px;
+    text-decoration: none;
+    color: #007bff;
+  }
+
+  .btn-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .card {
+      padding: 15px;
+    }
+
+    .header-area {
+      padding: 15px 0;
+    }
+  }
+</style>
